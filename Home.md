@@ -7,7 +7,7 @@ Start with the [README](https://github.com/HardDie/fsentry#readme) for install, 
 | Page | What you will do |
 |---|---|
 | [Getting started](Getting-Started) | Install, open a store with `New` + `Init`, create a folder, entry, and binary, then `Drop` |
-| [Folders](Folders) | Create / get / list / update / move / duplicate / remove folders and nested payloads |
+| [Folders](Folders) | Create / get / list / update / move / duplicate / rename without timestamp / remove folders and nested payloads |
 | [Entries](Entries) | Typed JSON documents, duplicate, update, move |
 | [Binaries](Binaries) | Raw `.bin` files and reading into a caller buffer |
 | [Paths and IDs](Paths-and-IDs) | `NameToID`, parent path chains, what is a bad name |
@@ -39,6 +39,21 @@ Production: lock file **on** (default). Tests: [Testing](Testing). Concurrency d
 
 - **Go 1.27+** — folder and entry methods are generic on `*DB` (`CreateEntry[T]`, `GetFolder[T]`, …).
 - Import only `github.com/HardDie/fsentry`. Do not depend on `internal/`.
+
+## Publishing these pages
+
+The markdown in `docs/wiki/` in the source repository is the source for this GitHub wiki (`https://github.com/HardDie/fsentry/wiki`). Copy `*.md` (including `_Sidebar.md` and `_Footer.md`) into the wiki git remote:
+
+```bash
+git clone https://github.com/HardDie/fsentry.wiki.git
+cp /path/to/fsentry/docs/wiki/*.md fsentry.wiki/
+cd fsentry.wiki
+git add .
+git commit -m "Sync wiki from repo docs/wiki/"
+git push
+```
+
+GitHub wiki links in these files are **page slugs without `.md`**, for example `[Folders](Folders)` → `https://github.com/HardDie/fsentry/wiki/Folders`.
 
 ## License
 
